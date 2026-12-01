@@ -1,0 +1,15 @@
+{
+  "name": "cesars-music-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Express and SQLite music player",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "sqlite3": "^5.1.7"
+  }
+}

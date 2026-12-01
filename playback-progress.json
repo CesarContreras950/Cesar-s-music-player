@@ -1,0 +1,13 @@
+{
+  "event_id": "unique-event-uuid",
+  "playback_id": "unique-track-playback-uuid",
+  "session_id": "listening-session-uuid",
+  "user_id": "user-uuid",
+  "track_id": "track-uuid",
+  "event_type": "progress",
+  "occurred_at": "2026-10-24T17:25:00Z",
+  "received_at": "2026-10-24T17:25:02Z",
+  "position_ms": 60000,
+  "listened_ms_delta": 15000,
+  "device_type": "web"
+}

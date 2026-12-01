@@ -1,0 +1,235 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  flex-direction: row;
+}
+
+/* the element with the mesh background (index.html puts this class on <body>) */
+.bg-mesh {
+  /* dark base colour shows wherever the gradients fade out */
+  background-color: #12263A;
+  /* a list of images; the first is drawn on top */
+  background-image:
+    /* teal glow centred at 20% across, 30% down, fading to clear by 45% */
+    radial-gradient(circle at 20% 30%, #0F8B8D 0, transparent 45%),
+    /* yellow glow near the top right */
+    radial-gradient(circle at 80% 20%, #F2C14E 0, transparent 40%),
+    /* coral glow near the bottom */
+    radial-gradient(circle at 60% 80%, #EE6C4D 0, transparent 45%);
+  /* make the images twice the box size so there is room to slide */
+  background-size: 200% 200%;
+  /* keep the glow fixed to the window instead of stretching with the page */
+  background-attachment: fixed;
+  /* play float for 14 seconds; alternate runs it forwards then backwards, so it never jumps */
+  -webkit-animation: float 14s ease-in-out infinite alternate;
+  animation: float 14s ease-in-out infinite alternate;
+}
+
+/* slide all three glows diagonally */
+@-webkit-keyframes float {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+@keyframes float {
+  /* start with the top-left of the big image visible */
+  from { background-position: 0% 0%; }
+  /* end with the bottom-right visible */
+  to { background-position: 100% 100%; }
+}
+
+/* people who turn on "Reduce motion" get a still background */
+@media (prefers-reduced-motion: reduce) {
+  .bg-mesh {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
+
+
+h1, h2, h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  color: rgb(154, 0, 0);
+  }
+
+   button {
+            font-size: 10px;
+            margin: 10px 10px 10px 10px;
+            padding: 15px 15px 15px 15px;
+            border-radius: 20px;
+            background-color: rgb(0, 251, 255);
+            color: rgb(37, 0, 110);
+            cursor: pointer;
+            position: relative;
+            justify-content: center;
+            gap: 20px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+          section.button {
+  background-color: rgb(81, 0, 255);
+  padding: 10px 10px 10px 10px;
+margin: 10px 10px 10px 10px;
+border: 5px groove #00eae2;
+border-radius: 10px 10px 10px 10px;
+display: flex;
+justify-content: space-evenly;
+justify-items: center;
+}
+
+section.playlist-section {
+  background-color: rgb(7, 217, 143);
+  color: rgb(0, 185, 188);
+  border-style: groove;
+  border-radius: 10px 10px 10px 10px;
+}
+
+
+  .secondary-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* Adjust this value to change the space between the buttons */
+  margin: 15px; /* Adds space above the buttons if they are too close to the main controls */
+  width: 100%;
+}
+
+.volume {
+  color: rgb(8, 0, 255);
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgb(0, 251, 255);
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+      flex-direction: column;
+            align-items: center;
+                   text-align: center;
+            justify-self: center;
+}
+
+   div.player-container {
+            margin: 10px 10px 10px 10px; 
+            padding: 10px 10px 50px 10px; 
+            border-radius: 10px 10px 10px 10px;
+            background: lightcoral;
+            box-shadow: 0 4px 8px rgba(0, 8, 166, 0.2);
+            display: flex;
+            text-align: center;
+            justify-self: center;
+            position: relative;
+            flex: column;
+            align-items: center;
+        }
+  
+  .durationIndicator {
+    border-radius: 10px;
+    height: 100%;
+    background-color: rgb(255, 30, 180);
+    width: 0;
+  }
+
+  .durationToggler {
+    width: 100%;
+    position: absolute;
+    height: 20px;
+    top: 0;
+    margin-top: -5px;
+    left: 0;
+  }
+
+  .durationToggler::-webkit-slider-thumb {
+    border: 1px solid grey;
+    height: 20px;
+    width: 100px;
+    border-radius: 3px;
+    background: #005062;
+    cursor: pointer;
+    border-radius: 30px;
+    margin-left: -3px;
+  }
+
+   .player audio {
+            width: 100%;
+            margin-top: 20px;
+ }
+
+ .audioDuration {
+    height: 10px;
+    width: 500px;
+    margin: 30px 0;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 1px 1px 1px rgb(130, 7, 7) inset;
+    background: rgb(20, 0, 108);
+  }
+
+  input[type=range] {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+  }
+  
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    transition: transform 300ms;
+  }
+  
+  input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+  }
+
+/* Base track reset */
+   input[type=range] {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    width: 100%;
+  }
+
+  /* Firefox Thumb */
+input[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: #83009d;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 300ms ease;
+}
+  /* Chroxdxme, Safari, Edge Thumb */
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    transition: transform 300ms ease;
+    width: 16px;
+  height: 16px;
+  background-color: #00ccff;
+  border-radius: 50%;
+  cursor: pointer;
+  }
+
+  /* Hover effect for both */
+  input[type=range]::-webkit-slider-thumb:hover, 
+    input[type=range]::-moz-range-thumb:hover {
+    transform: scale(1.3);
+
+  }
+
+#playlist li {
+  cursor: pointer;
+}
+
+#playlist li.current {
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+}
