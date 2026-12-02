@@ -17,6 +17,7 @@ What works today:
 - **Progress bar and time display** (for example `1:05 / 6:12`), updated as the song plays.
 - **Auto-advance.** When a song ends, the next one starts.
 - **Playlist.** Loaded from the server (`GET /api/songs`); click a song to play it. The current song is bold. If the server isn't running, it falls back to the built-in demo song.
+- **Drag and drop your own music.** Drop audio files (MP3, M4A, WAV, OGG, FLAC and more) anywhere on the page, or use **choose files**, and they join the playlist. If nothing is playing, the first one starts. A file named `Artist - Title.mp3` shows the artist and title separately. Dropped songs play from your computer and are gone after a reload.
 - **Song title** shown above the player.
 - **Animated background.** Three colored glows slowly drift across the page (turned off if your computer's "Reduce motion" setting is on).
 - **Album art** for the current track (a generated placeholder image).

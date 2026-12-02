@@ -48,6 +48,15 @@
         <input type="range" id="volume" min="0" max="100" value="70" />
       </section>
 
+      <section class="drop-zone" id="dropZone" aria-label="Add music">
+        <p>Drag and drop music files anywhere on the page</p>
+        <label class="file-picker">
+          or choose files
+          <input type="file" id="fileInput" accept="audio/*" multiple class="visually-hidden" />
+        </label>
+        <p class="drop-message" id="dropMessage" role="status"></p>
+      </section>
+
       <section class="playlist-section">
         <h3>Playlist</h3>
         <ul id="playlist">

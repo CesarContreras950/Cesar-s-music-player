@@ -37,6 +37,11 @@ let tracks = [];
 let currentTrackIndex = 0;
 let isShuffleOn = false;
 
+// Drag and drop
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const dropMessage = document.getElementById('dropMessage');
+
 // Listening stats. playback_id = one play of one song; session_id = this visit to the page.
 let activePlaybackId = null;
 const activeSessionId = crypto.randomUUID();
@@ -246,6 +251,8 @@ audio.addEventListener('seeked', () => {
 
 setInterval(() => {
   if (audio.paused || audio.ended || !activePlaybackId || !tracks.length) return;
+  // Songs you dropped in aren't in the database, so there's nothing to log them against.
+  if (tracks[currentTrackIndex].isLocal) return;
 
   const positionMs = Math.round(audio.currentTime * 1000);
   const listenedMsDelta = Math.max(0, positionMs - lastSentPositionMs);
@@ -271,6 +278,93 @@ setInterval(() => {
     body: JSON.stringify(eventPayload),
   }).catch((err) => console.error('Failed to send progress event:', err));
 }, 15000);
+
+// ---- Drag and drop: add your own audio files to the playlist ----
+// Dropped songs play straight from your computer. They stay until you reload the page.
+
+const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm)$/i;
+let dragDepth = 0;
+
+function isAudioFile(file) {
+  return file.type.startsWith('audio/') || AUDIO_EXTENSIONS.test(file.name);
+}
+
+// "Artist - Title.mp3" becomes artist + title; anything else uses the file name as the title.
+function trackFromFile(file) {
+  const name = file.name.replace(/\.[^.]+$/, '');
+  const parts = name.split(' - ');
+  const hasArtist = parts.length > 1;
+  return {
+    id: `local-${crypto.randomUUID()}`,
+    title: hasArtist ? parts.slice(1).join(' - ').trim() : name,
+    artist: hasArtist ? parts[0].trim() : 'Your file',
+    src: URL.createObjectURL(file),
+    art: DEFAULT_ART,
+    isLocal: true
+  };
+}
+
+function showDropMessage(text) {
+  if (dropMessage) dropMessage.textContent = text;
+}
+
+function addFiles(fileList) {
+  const files = Array.from(fileList || []);
+  const audioFiles = files.filter(isAudioFile);
+  const skipped = files.length - audioFiles.length;
+
+  if (!audioFiles.length) {
+    showDropMessage(files.length ? 'Those files are not audio, so nothing was added.' : '');
+    return;
+  }
+
+  const firstNewIndex = tracks.length;
+  tracks = tracks.concat(audioFiles.map(trackFromFile));
+  renderPlaylist();
+
+  const added = `Added ${audioFiles.length} song${audioFiles.length === 1 ? '' : 's'}.`;
+  showDropMessage(skipped ? `${added} Skipped ${skipped} file${skipped === 1 ? '' : 's'} that ${skipped === 1 ? 'is' : 'are'} not audio.` : added);
+
+  // If nothing is playing, start the first song you dropped.
+  if (audio.paused) {
+    jumpToTrack(firstNewIndex);
+  } else {
+    highlightCurrentTrack();
+  }
+}
+
+// Listen on the whole window so a drop anywhere works and the browser
+// doesn't open the file in place of the player.
+window.addEventListener('dragenter', (event) => {
+  if (!event.dataTransfer || !Array.from(event.dataTransfer.types).includes('Files')) return;
+  event.preventDefault();
+  dragDepth += 1;
+  document.body.classList.add('dragging-files');
+});
+
+window.addEventListener('dragover', (event) => {
+  event.preventDefault();
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+});
+
+window.addEventListener('dragleave', () => {
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) document.body.classList.remove('dragging-files');
+});
+
+window.addEventListener('drop', (event) => {
+  event.preventDefault();
+  dragDepth = 0;
+  document.body.classList.remove('dragging-files');
+  if (event.dataTransfer) addFiles(event.dataTransfer.files);
+});
+
+if (fileInput) {
+  fileInput.addEventListener('change', () => {
+    addFiles(fileInput.files);
+    fileInput.value = ''; // lets you pick the same file again later
+  });
+}
 
 audio.volume = volumeControl ? Number(volumeControl.value) / 100 : 0.7;
 loadSongs();

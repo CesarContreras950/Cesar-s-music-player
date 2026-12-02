@@ -233,3 +233,56 @@ input[type=range]::-moz-range-thumb {
   font-weight: bold;
   color: rgb(0, 0, 0);
 }
+
+
+/* Drag and drop area */
+.drop-zone {
+  margin: 15px 0;
+  padding: 16px;
+  border: 3px dashed rgb(81, 0, 255);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.35);
+  color: rgb(37, 0, 110);
+  transition: background-color 200ms, border-color 200ms, transform 200ms;
+}
+
+.drop-zone p {
+  margin: 4px 0;
+}
+
+.file-picker {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background-color: rgb(0, 251, 255);
+  color: rgb(37, 0, 110);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.file-picker:focus-within {
+  outline: 2px solid rgb(81, 0, 255);
+  outline-offset: 2px;
+}
+
+.drop-message:empty {
+  display: none;
+}
+
+/* While files are dragged over the page, light up the drop area */
+body.dragging-files .drop-zone {
+  background-color: rgba(0, 251, 255, 0.6);
+  border-color: rgb(255, 30, 180);
+  transform: scale(1.03);
+}
+
+/* Hides the real file input but keeps it reachable with the keyboard */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

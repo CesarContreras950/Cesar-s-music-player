@@ -1,5 +1,19 @@
 # Changes
 
+## 2026-12-02: Drag and drop music
+
+**client/index.html**
+- Added a drop area above the playlist with a **choose files** button for people who'd rather pick files.
+
+**client/js/music-player.js**
+- Drop audio files anywhere on the page to add them to the playlist (`addFiles()`). Non-audio files are skipped and the message says how many.
+- `Artist - Title.mp3` file names are split into artist and title; other names use the file name as the title.
+- If nothing is playing, the first dropped song starts.
+- Dropped songs play from the browser's memory, are not saved to the database, and don't send listening-stat events.
+
+**client/css/music-player.css**
+- Styles for the drop area, which lights up while you drag files over the page.
+
 ## 2026-11-26: Playlist fix and server connection
 
 **client/index.html**
